@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;" />
+  <title>TaskCoral 菜单</title>
+  <link rel="stylesheet" href="menu.css" />
+</head>
+<body>
+  <div id="menu">
+    <button class="mi" data-action="toggle-visibility" type="button">
+      <svg class="mi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z" />
+        <circle cx="12" cy="12" r="2.6" />
+      </svg>
+      <span class="mi-text" id="visibility-label">显示窗口</span>
+    </button>
+
+    <button class="mi" data-action="toggle-topmost" type="button">
+      <svg class="mi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" aria-hidden="true">
+        <path d="M9.6 4.5h4.8" />
+        <path d="M10.4 4.5v4.2M13.6 4.5v4.2" />
+        <ellipse cx="12" cy="10.2" rx="4.6" ry="1.9" />
+        <path d="M12 12.2v7.3" />
+      </svg>
+      <span class="mi-text">置顶显示</span>
+      <span class="dot" id="dot-topmost" title="当前状态：开"></span>
+    </button>
+
+    <button class="mi" data-action="toggle-autolaunch" type="button">
+      <svg class="mi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M13 2 4.5 13.5H11l-1.5 8.5L18 10.5h-6.5L13 2z" />
+      </svg>
+      <span class="mi-text">开机自启</span>
+      <span class="dot" id="dot-autolaunch" title="当前状态：关"></span>
+    </button>
+
+    <div class="sep"></div>
+
+    <button class="mi" data-action="export" type="button">
+      <svg class="mi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 4v10" />
+        <path d="M8 10l4 4 4-4" />
+        <path d="M4.5 19h15" />
+      </svg>
+      <span class="mi-text">导出数据</span>
+    </button>
+
+    <button class="mi" data-action="import" type="button">
+      <svg class="mi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 14V4" />
+        <path d="M8 8l4-4 4 4" />
+        <path d="M4.5 19h15" />
+      </svg>
+      <span class="mi-text">导入数据</span>
+    </button>
+
+    <div class="sep"></div>
+
+    <button class="mi" data-action="about" type="button">
+      <svg class="mi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M3.5 12h17" />
+        <path d="M12 3.5c3.5 4.8 3.5 12.2 0 17" />
+        <path d="M12 3.5c-3.5 4.8-3.5 12.2 0 17" />
+      </svg>
+      <span class="mi-text">关于</span>
+    </button>
+
+    <button class="mi mi-quit" data-action="quit" type="button">
+      <svg class="mi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" aria-hidden="true">
+        <path d="M12 3v8" />
+        <path d="M6.3 6.6a8 8 0 1 0 11.4 0" />
+      </svg>
+      <span class="mi-text">退出</span>
+    </button>
+  </div>
+  <script src="menu.js"></script>
+</body>
+</html>

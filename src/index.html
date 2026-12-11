@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;" />
+  <title>TaskCoral · 任务夹</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="titlebar">
+      <div class="brand">
+        <img class="logo" src="assets/logo.png" alt="TaskCoral 任务夹 Logo" />
+        <div class="brand-copy">
+          <div class="app-name">TaskCoral · 任务夹</div>
+          <div class="today" id="today"></div>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="btn-search" class="icon-btn" title="搜索任务 (Ctrl+K)" aria-label="搜索任务">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="M16 16l4.5 4.5" />
+          </svg>
+        </button>
+        <button id="btn-pin" class="icon-btn" title="置顶开关" aria-label="切换置顶显示">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M9.6 4.5h4.8" />
+            <path d="M10.4 4.5v4.2M13.6 4.5v4.2" />
+            <ellipse cx="12" cy="10.2" rx="4.6" ry="1.9" />
+            <path d="M12 12.2v7.3" />
+          </svg>
+        </button>
+        <button id="btn-close" class="icon-btn" title="隐藏到托盘" aria-label="隐藏到系统托盘">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="searchbar" hidden>
+      <div class="search-row">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="M16 16l4.5 4.5" />
+        </svg>
+        <input id="search-input" type="text" placeholder="搜索任务，Enter 后按 Esc 清空" maxlength="100" />
+      </div>
+      <div class="filter-row">
+        <button class="filter-chip active" data-filter="all" type="button">全部</button>
+        <button class="filter-chip" data-filter="undone" type="button">未完成</button>
+        <button class="filter-chip" data-filter="done" type="button">已完成</button>
+        <button class="filter-chip" data-filter="today" type="button">今天</button>
+        <button class="filter-chip" data-filter="overdue" type="button">已逾期</button>
+        <span id="search-count" class="search-count" hidden></span>
+      </div>
+    </div>
+
+    <main id="grid">
+      <section class="quadrant q1" data-quadrant="q1">
+        <div class="q-header">
+          <span class="q-dot"></span><span class="q-name">紧急 · 重要</span><span class="q-badge">0</span>
+        </div>
+        <ul class="q-list"></ul>
+        <div class="q-empty">拖任务到这里</div>
+        <div class="q-input-row"><input class="q-input" type="text" placeholder="新任务，回车添加" maxlength="200" /></div>
+      </section>
+
+      <section class="quadrant q2" data-quadrant="q2">
+        <div class="q-header">
+          <span class="q-dot"></span><span class="q-name">重要 · 不紧急</span><span class="q-badge">0</span>
+        </div>
+        <ul class="q-list"></ul>
+        <div class="q-empty">拖任务到这里</div>
+        <div class="q-input-row"><input class="q-input" type="text" placeholder="新任务，回车添加" maxlength="200" /></div>
+      </section>
+
+      <section class="quadrant q3" data-quadrant="q3">
+        <div class="q-header">
+          <span class="q-dot"></span><span class="q-name">紧急 · 不重要</span><span class="q-badge">0</span>
+        </div>
+        <ul class="q-list"></ul>
+        <div class="q-empty">拖任务到这里</div>
+        <div class="q-input-row"><input class="q-input" type="text" placeholder="新任务，回车添加" maxlength="200" /></div>
+      </section>
+
+      <section class="quadrant q4" data-quadrant="q4">
+        <div class="q-header">
+          <span class="q-dot"></span><span class="q-name">不紧急 · 不重要</span><span class="q-badge">0</span>
+        </div>
+        <ul class="q-list"></ul>
+        <div class="q-empty">拖任务到这里</div>
+        <div class="q-input-row"><input class="q-input" type="text" placeholder="新任务，回车添加" maxlength="200" /></div>
+      </section>
+    </main>
+
+    <div id="resize-grip" title="拖拽调整大小"></div>
+
+    <div id="detail-overlay" hidden>
+      <aside id="detail-panel" role="dialog" aria-modal="true" aria-label="任务详情">
+        <div class="detail-head">
+          <span class="detail-title">任务详情</span>
+          <button id="detail-close" class="icon-btn" title="关闭 (Esc)" aria-label="关闭详情">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+        <div class="detail-body">
+          <label class="field"><span>标题</span>
+            <input id="d-title" type="text" maxlength="200" />
+          </label>
+          <label class="field"><span>备注</span>
+            <textarea id="d-note" rows="3" maxlength="2000" placeholder="补充说明…"></textarea>
+          </label>
+          <div class="field"><span>截止时间</span>
+            <div class="field-row">
+              <input id="d-due" type="datetime-local" />
+              <button class="seg" id="d-due-today" type="button">今天</button>
+              <button class="seg" id="d-due-tomorrow" type="button">明天</button>
+              <button class="seg" id="d-due-clear" type="button">清除</button>
+            </div>
+          </div>
+          <div class="field"><span>提醒时间</span>
+            <div class="field-row">
+              <input id="d-remind" type="datetime-local" />
+              <button class="seg" id="d-remind-clear" type="button">清除</button>
+            </div>
+          </div>
+          <div class="field"><span>重复规则</span>
+            <select id="d-rec-type">
+              <option value="">不重复</option>
+              <option value="daily">每天</option>
+              <option value="weekdays">工作日</option>
+              <option value="weekly">每周</option>
+              <option value="monthly">每月</option>
+            </select>
+            <div id="d-rec-detail" class="rec-detail" hidden></div>
+          </div>
+          <label class="field"><span>所属象限</span>
+            <select id="d-quadrant">
+              <option value="q1">紧急 · 重要</option>
+              <option value="q2">重要 · 不紧急</option>
+              <option value="q3">紧急 · 不重要</option>
+              <option value="q4">不紧急 · 不重要</option>
+            </select>
+          </label>
+          <div class="detail-meta" id="d-meta"></div>
+        </div>
+        <div class="detail-foot">
+          <button id="d-delete" class="danger-btn" type="button">删除任务</button>
+        </div>
+      </aside>
+    </div>
+
+    <div id="toast" role="status"></div>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>

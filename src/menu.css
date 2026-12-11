@@ -1,0 +1,72 @@
+/* 柳晓任务夹 —— 托盘菜单（钉钉风深色紧凑样式，文字居中） */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; background: transparent; }
+
+body {
+  font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Segoe UI", sans-serif;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+  overflow: hidden;
+  user-select: none;
+  cursor: default;
+}
+
+#menu {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* 贴住托盘一侧 */
+  padding: 4px 0;
+  background: rgba(30, 32, 36, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0; /* 方角 */
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.mi {
+  position: relative;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* 文字左对齐 */
+  padding-left: 5px;           /* 左距 5px */
+  gap: 6px;
+  border: none;
+  background: transparent;
+  border-radius: 3px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.mi:hover { background: rgba(255, 255, 255, 0.09); color: #fff; }
+.mi:active { background: rgba(255, 255, 255, 0.14); }
+
+.mi-ico { width: 13px; height: 13px; color: rgba(255, 255, 255, 0.5); flex: none; transition: color 0.12s ease; }
+.mi:hover .mi-ico { color: #fff; }
+
+.mi-text { pointer-events: none; white-space: nowrap; }
+
+/* 置顶 / 自启 状态圆点 */
+.dot {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  transition: background 0.12s ease, box-shadow 0.12s ease;
+}
+.dot.on {
+  background: #2fb8b0;
+  box-shadow: 0 0 0 3px rgba(47, 184, 176, 0.18);
+}
+
+.sep { height: 1px; margin: 3px 6px; background: rgba(255, 255, 255, 0.08); }
+
+.mi-quit:hover { background: rgba(232, 117, 101, 0.16); color: #ff9a8b; }
+.mi-quit:hover .mi-ico { color: #ff9a8b; }

@@ -1,0 +1,49 @@
+{
+  "name": "taskcoral",
+  "productName": "TaskCoral · 任务夹",
+  "version": "1.2.0",
+  "description": "Windows 桌面四象限任务小组件（TaskCoral · 任务夹）",
+  "author": "柳晓",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "icon": "node scripts/make-icon.cjs",
+    "dist": "electron-builder --win nsis portable",
+    "dist:dir": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.7"
+  },
+  "build": {
+    "appId": "bond.lxhhj.taskcoral",
+    "productName": "TaskCoral · 任务夹",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.cjs",
+      "preload-menu.cjs",
+      "src/**/*"
+    ],
+    "win": {
+      "target": [
+        { "target": "nsis" },
+        { "target": "portable" }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "TaskCoral · 任务夹"
+    },
+    "portable": {
+      "artifactName": "TaskCoral · 任务夹-绿色版-${version}.exe"
+    }
+  }
+}
